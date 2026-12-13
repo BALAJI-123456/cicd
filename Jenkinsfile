@@ -1,20 +1,28 @@
-node {
-
-    stage('Build') {
-        git branch: 'main',
-            url: 'https://github.com/YOUR_USERNAME/ScriptedDemo.git'
-
-        sh 'javac Hello.java'
+pipeline {
+    agent any
+    stages{
+        stage('Clone'){
+            steps{
+                git branch : 'main' ,
+                url : 'https://github.com/ramdronadula414/Jenkins.git'
+            }
+        }
+        stage('Build'){
+            steps{
+                sh 'javac Hello.java'
+                echo 'Bulid sucessfully'
+            }
+        }
+        stage('run'){
+            steps{
+                sh 'java Hello'
+                echo 'Excutes sucessfully'
+            }
+        }
+        stage('completed'){
+            steps{
+                echo 'Completed the grovy script in declarative pipe line'
+            }
+        }
     }
-
-    stage('Test') {
-        sh 'java Hello'
-
-        echo 'Testing completed successfully'
-    }
-
-    stage('Deploy') {
-        echo 'Application deployed successfully'
-    }
-
 }
